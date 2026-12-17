@@ -1,0 +1,50 @@
+---
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import '@/styles/main.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'overview' | 'flagships' | 'register' | 'background' | 'contact';
+}
+
+const {
+  title,
+  description = 'Portfolio of Mohamed Hany, Machine Learning Engineer in Cairo. Streaming renewable-grid pipelines, clinical citation-grounded RAG, scientific ML, and systems engineering.',
+  activeNav = 'overview',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader activeNav={activeNav} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      import { initNavIndicator } from '@/lib/motion';
+      import { initInstrumentPlates } from '@/components/canvas/instrumentPlateClient';
+
+      initNavIndicator();
+      initInstrumentPlates();
+    </script>
+  </body>
+</html>

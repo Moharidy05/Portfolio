@@ -1,0 +1,74 @@
+---
+import SectionHead from '@/components/ui/SectionHead.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { EDUCATION, EXPERIENCE, SKILL_GROUPS } from '@/lib/content';
+---
+
+<section class="section-block" id="background">
+  <div class="container">
+    <SectionHead
+      kicker="Credentials & Tooling"
+      title="Experience, Education & Stack"
+      note="Verified from CV & technical archive"
+      headingId="background-heading"
+    />
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dates</th>
+            <th>Organization</th>
+            <th>Role / Track</th>
+            <th>Scope &amp; Deliverables</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            EXPERIENCE.map((item) => (
+              <tr>
+                <td class="mono-data" style="white-space: nowrap;">{item.dates}</td>
+                <td>
+                  <strong>{item.organization}</strong>
+                  <div class="label-mono" style="margin-top: 4px;">{item.location}</div>
+                </td>
+                <td>{item.role}</td>
+                <td>{item.summary}</td>
+              </tr>
+            ))
+          }
+          {
+            EDUCATION.map((edu) => (
+              <tr>
+                <td class="mono-data" style="white-space: nowrap;">{edu.dates}</td>
+                <td>
+                  <strong>{edu.institution}</strong>
+                  <div class="label-mono" style="margin-top: 4px;">{edu.location}</div>
+                </td>
+                <td>{edu.degree}</td>
+                <td>{edu.coursework}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="skills-grid">
+      {
+        SKILL_GROUPS.map((group) => (
+          <div class="skill-group">
+            <h3>{group.title}</h3>
+            <ul class="tag-list">
+              {group.items.map((skill) => (
+                <li>
+                  <Tag paper>{skill}</Tag>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

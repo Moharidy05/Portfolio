@@ -1,0 +1,43 @@
+---
+export interface Props {
+  activeNav?: 'overview' | 'flagships' | 'register' | 'background' | 'contact';
+}
+
+const { activeNav = 'overview' } = Astro.props;
+
+const navItems = [
+  { id: 'overview', label: 'Overview', href: '/#overview', hideXs: true },
+  { id: 'flagships', label: 'Flagships', href: '/#flagships', hideXs: false },
+  { id: 'register', label: 'Register', href: '/#register', hideXs: false },
+  { id: 'background', label: 'Background', href: '/#background', hideXs: true },
+  { id: 'contact', label: 'Contact', href: '/#contact', hideXs: false },
+] as const;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-link">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Mohamed Hany</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary" data-nav-root>
+      <ul class="nav-list">
+        {
+          navItems.map((item) => (
+            <li class:list={[{ 'nav-hide-xs': item.hideXs }]}>
+              <a
+                href={item.href}
+                class:list={['nav-link', { 'is-active': activeNav === item.id }]}
+                data-nav-link
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
+    </nav>
+  </div>
+</header>

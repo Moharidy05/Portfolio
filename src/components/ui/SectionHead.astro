@@ -1,0 +1,18 @@
+---
+export interface Props {
+  kicker?: string;
+  title: string;
+  note?: string;
+  headingId?: string;
+}
+
+const { kicker, title, note, headingId } = Astro.props;
+---
+
+<div class="section-head">
+  <div class="section-head-left">
+    {kicker && <span class="label-mono">{kicker}</span>}
+    <h2 id={headingId}>{title}</h2>
+  </div>
+  {note && <span class="section-head-note">{note}</span>}
+</div>

@@ -1,0 +1,25 @@
+---
+import type { ProjectSectionAnchor } from '@/lib/content';
+
+export interface Props {
+  sections: readonly ProjectSectionAnchor[];
+}
+
+const { sections } = Astro.props;
+---
+
+<aside class="margin-rail" aria-label="On this page" data-margin-rail>
+  <span class="label-mono rail-title">On this page</span>
+  <ol class="rail-list">
+    {
+      sections.map((sec) => (
+        <li>
+          <a href={`#${sec.id}`} class="rail-link" data-rail-link>
+            <span class="rail-num">{sec.number}</span>
+            <span>{sec.title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</aside>

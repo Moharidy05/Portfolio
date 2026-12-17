@@ -1,0 +1,116 @@
+/* ============================================================
+   DESIGN TOKENS — "The Engineering Dossier"
+   Palette law: exactly 5 hex values exist in the system.
+   Every tint, rule, and hover state is an alpha mix of these.
+   ============================================================ */
+
+/* Metric-matched local fallbacks to minimize font-swap CLS */
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 105%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 101%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local("Consolas"), local("Courier New");
+  size-adjust: 104%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Core palette — the only 5 hexes */
+  --paper: #F3EFE4;
+  --surface: #FBF9F3;
+  --ink: #17191E;
+  --ink-muted: #5B5F69;
+  --accent: #B4450F;
+
+  /* Derived rules — alpha mixes of ink / accent / paper only */
+  --rule-hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  --rule-soft: color-mix(in srgb, var(--ink) 8%, transparent);
+  --accent-wash: color-mix(in srgb, var(--accent) 8%, transparent);
+  --on-ink-muted: color-mix(in srgb, var(--paper) 70%, var(--ink));
+
+  /* Inverted panel scope (hero, footer) — role swap, no new colors */
+  --inv-bg: var(--ink);
+  --inv-text: var(--paper);
+  --inv-muted: var(--on-ink-muted);
+  --inv-rule: color-mix(in srgb, var(--paper) 18%, transparent);
+
+  /* Typography families */
+  --font-display: "Fraunces", "Fraunces Fallback", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Type scale */
+  --t-display: clamp(2.75rem, 6.2vw, 5.25rem);
+  --t-h2: clamp(1.75rem, 3.4vw, 2.5rem);
+  --t-h3: clamp(1.375rem, 2.4vw, 1.875rem);
+  --t-h4: 1.1875rem;
+  --t-lede: clamp(1.0625rem, 1.6vw, 1.25rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-label: 0.75rem;
+  --t-mono-data: 0.8125rem;
+  --t-metric: clamp(1.5rem, 3vw, 2.25rem);
+
+  /* 4px base spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+
+  /* Layout & Grid */
+  --container: 1240px;
+  --container-narrow: 760px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --grid-cols: 12;
+  --grid-gap: 24px;
+  --measure: 66ch;
+  --header-h: 64px;
+
+  /* Borders, Radius & Elevation */
+  --radius: 2px;
+  --border-hairline: 1px solid var(--rule-hairline);
+  --border-structure: 2px solid var(--ink);
+  --border-plate-top: 3px solid var(--ink);
+  --border-accent: 2px solid var(--accent);
+  --focus-ring: 2px solid var(--accent);
+  --shadow: none;
+
+  /* Motion */
+  --ease-swift: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 260ms;
+  --dur-4: 320ms;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 56px;
+  }
+}

@@ -1,0 +1,33 @@
+---
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { AUTHOR_PROFILE, CONTACTS } from '@/lib/content';
+---
+
+<section class="section-block" id="contact">
+  <div class="container">
+    <SectionHead
+      kicker="Direct Channels"
+      title="Contact & Dossier Links"
+      note={AUTHOR_PROFILE.availability}
+      headingId="contact-heading"
+    />
+
+    <div class="contact-grid">
+      {
+        CONTACTS.map((item) => (
+          <div class="contact-row">
+            <span class="label-mono">{item.label}</span>
+            <a
+              href={item.href}
+              class="contact-value"
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+            >
+              {item.display}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

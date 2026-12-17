@@ -1,0 +1,11 @@
+---
+export interface Props {
+  paper?: boolean;
+}
+
+const { paper = false } = Astro.props;
+---
+
+<span class:list={['tag', { 'tag--paper': paper }]}>
+  <slot />
+</span>

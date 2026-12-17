@@ -1,0 +1,217 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import MarginRail from '@/components/layout/MarginRail.astro';
+import Button from '@/components/ui/Button.astro';
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+import Tag from '@/components/ui/Tag.astro';
+import PlaceholderNotice from '@/components/ui/PlaceholderNotice.astro';
+import InstrumentPlate from '@/components/canvas/InstrumentPlate.astro';
+import { getProjectsByChapterOrder, type ProjectRecord, type ProjectSectionAnchor } from '@/lib/content';
+
+export function getStaticPaths() {
+  const ordered = getProjectsByChapterOrder();
+  return ordered.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prevProject: index > 0 ? ordered[index - 1] : null,
+      nextProject: index < ordered.length - 1 ? ordered[index + 1] : null,
+    },
+  }));
+}
+
+export interface Props {
+  project: ProjectRecord;
+  prevProject: ProjectRecord | null;
+  nextProject: ProjectRecord | null;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+
+const railSections: ProjectSectionAnchor[] = [
+  ...project.sections,
+  {
+    id: 'media-and-links',
+    number: String(project.sections.length + 1).padStart(2, '0'),
+    title: 'Media & Repository',
+  },
+];
+---
+
+<BaseLayout
+  title={`${project.title} — Mohamed Hany`}
+  description={project.tagline}
+  activeNav="register"
+>
+  <header class="dossier-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Index</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#register">Register</a>
+        <span aria-hidden="true">/</span>
+        <span>
+          {project.code} {project.chapterTitle}
+        </span>
+      </nav>
+
+      <h1 class="dossier-title">{project.title}</h1>
+      <p class="dossier-tagline">{project.tagline}</p>
+
+      <div class="dossier-meta-grid">
+        <div class="dossier-meta-cell">
+          <span class="label-mono">Status</span>
+          <div class="dossier-meta-val">
+            <StatusBadge status={project.status} />
+          </div>
+        </div>
+
+        <div class="dossier-meta-cell">
+          <span class="label-mono">Domain</span>
+          <div class="dossier-meta-val">{project.domains.join(' · ')}</div>
+        </div>
+
+        <div class="dossier-meta-cell">
+          <span class="label-mono">Timeline</span>
+          <div class:list={['dossier-meta-val', { 'dossier-meta-val--pending': project.datePending }]}>
+            {project.dateRange}
+          </div>
+        </div>
+
+        <div class="dossier-meta-cell">
+          <span class="label-mono">Role</span>
+          <div class:list={['dossier-meta-val', { 'dossier-meta-val--pending': project.rolePending }]}>
+            {project.roleSummary}
+            {project.roleDetail ? ` — ${project.roleDetail}` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-actions">
+        {
+          project.repoUrl && (
+            <Button href={project.repoUrl} variant="solid" external>
+              View on GitHub &rarr;
+            </Button>
+          )
+        }
+
+        <Button href="/#register" variant="outline">
+          &larr; Back to register
+        </Button>
+      </div>
+    </div>
+  </header>
+
+  <section class="dossier-body-shell">
+    <div class="container dossier-layout">
+      <MarginRail sections={railSections} />
+
+      <div class="dossier-main">
+        <InstrumentPlate slotId="detail" slug={project.slug} />
+
+        <blockquote class="dossier-quote">{project.summaryQuote}</blockquote>
+
+        <article class="prose" set:html={project.bodyHtml} />
+
+        <section aria-labelledby="stack-tags-heading">
+          <h3 id="stack-tags-heading" class="label-mono" style="margin-bottom: 12px;">
+            Indexed Technology Stack
+          </h3>
+          <ul class="tag-list">
+            {
+              project.techStack.map((tech) => (
+                <li>
+                  <Tag>{tech}</Tag>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section id="media-and-links" aria-labelledby="media-heading">
+          <div class="prose">
+            <h2 id="media-and-links-title">Media &amp; Repository</h2>
+          </div>
+
+          {
+            project.mediaFiles.length > 0 ? (
+              <div class="media-grid" style="margin-top: 20px;">
+                {project.mediaFiles.map((src, idx) => (
+                  <figure class="media-frame">
+                    <img src={src} alt={`${project.title} screenshot ${idx + 1}`} loading="lazy" />
+                    <figcaption>Artifact {String(idx + 1).padStart(2, '0')} &mdash; {src}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <div style="margin-top: 20px;">
+                <PlaceholderNotice
+                  label="Media assets pending"
+                  detail={`No exported screenshots or diagrams are currently staged in public/projects/${project.slug}/. ${
+                    project.mediaNotes ? `Local reference notes: ${project.mediaNotes}` : ''
+                  }`}
+                />
+              </div>
+            )
+          }
+
+          <div class="table-wrap" style="margin-top: 20px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Surface</th>
+                  <th>Status</th>
+                  <th>Target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-data">GitHub Repository</td>
+                  <td class="mono-data">{project.repoUrl ? 'Public' : 'Unlinked'}</td>
+                  <td>
+                    {project.repoUrl ? (
+                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                        {project.repoUrl}
+                      </a>
+                    ) : (
+                      <span class="label-mono">No public repository URL indexed</span>
+                    )}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <nav class="dossier-pagination" aria-label="Adjacent project dossiers">
+          {
+            prevProject ? (
+              <a href={`/projects/${prevProject.slug}`} class="page-card">
+                <span class="label-mono">&larr; Previous ({prevProject.code})</span>
+                <span class="page-card-title">{prevProject.title}</span>
+              </a>
+            ) : (
+              <div />
+            )
+          }
+
+          {
+            nextProject && (
+              <a href={`/projects/${nextProject.slug}`} class="page-card page-card--next">
+                <span class="label-mono">Next ({nextProject.code}) &rarr;</span>
+                <span class="page-card-title">{nextProject.title}</span>
+              </a>
+            )
+          }
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initTocSpy } from '@/lib/motion';
+
+    initTocSpy();
+  </script>
+</BaseLayout>

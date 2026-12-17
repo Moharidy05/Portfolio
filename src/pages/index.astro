@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import FlagshipSection from '@/components/sections/FlagshipSection.astro';
+import ProjectRegisterSection from '@/components/sections/ProjectRegisterSection.astro';
+import ProfileSection from '@/components/sections/ProfileSection.astro';
+import ContactSection from '@/components/sections/ContactSection.astro';
+import { getFlagshipProjects, getProjectsByChapterOrder } from '@/lib/content';
+
+const registerProjects = getProjectsByChapterOrder();
+const flagships = getFlagshipProjects();
+---
+
+<BaseLayout title="Mohamed Hany | Machine Learning Engineer" activeNav="overview">
+  <HeroSection totalProjects={registerProjects.length} flagships={flagships} />
+  <FlagshipSection flagships={flagships} />
+  <ProjectRegisterSection projects={registerProjects} />
+  <ProfileSection />
+  <ContactSection />
+
+  <script>
+    import { initRegisterFilter } from '@/lib/motion';
+
+    initRegisterFilter();
+  </script>
+</BaseLayout>

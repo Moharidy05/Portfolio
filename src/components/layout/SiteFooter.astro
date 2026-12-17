@@ -1,0 +1,25 @@
+---
+import { AUTHOR_PROFILE, CONTACTS } from '@/lib/content';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-copy">
+      &copy; 2026 {AUTHOR_PROFILE.name} &middot; {AUTHOR_PROFILE.location} &middot; Engineering Dossier
+    </span>
+
+    <div class="footer-links">
+      {
+        CONTACTS.map((item) => (
+          <a
+            href={item.href}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</footer>

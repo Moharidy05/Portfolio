@@ -1,0 +1,181 @@
+{
+  "gridsentry-ai": {
+    "code": "01.1",
+    "label": "GridSentry AI — Streaming Pipeline",
+    "caption": "Wind + solar telemetry -> split Kafka topics -> Prophet/LSTM + Isolation Forest -> SHAP + RAG",
+    "strokes": [
+      { "role": "muted", "points": [[6, 8], [94, 8], [94, 52], [6, 52], [6, 8]] },
+      { "role": "ink", "points": [[12, 16], [28, 16], [28, 25], [12, 25], [12, 16]] },
+      { "role": "ink", "points": [[12, 35], [28, 35], [28, 44], [12, 44], [12, 35]] },
+      { "role": "muted", "points": [[28, 20.5], [38, 20.5], [38, 27]] },
+      { "role": "muted", "points": [[28, 39.5], [38, 39.5], [38, 33]] },
+      { "role": "accent", "points": [[36, 25], [50, 25], [50, 35], [36, 35], [36, 25]] },
+      { "role": "ink", "points": [[50, 30], [58, 30]] },
+      { "role": "ink", "points": [[58, 14], [74, 14], [74, 24], [58, 24], [58, 14]] },
+      { "role": "ink", "points": [[58, 36], [74, 36], [74, 46], [58, 46], [58, 36]] },
+      { "role": "muted", "points": [[74, 19], [80, 19], [80, 30]] },
+      { "role": "muted", "points": [[74, 41], [80, 41], [80, 30]] },
+      { "role": "accent", "points": [[78, 28], [84, 18], [88, 33], [92, 24]] },
+      { "role": "ink", "points": [[16, 20], [20, 18], [24, 22]] },
+      { "role": "ink", "points": [[16, 39], [24, 39]] }
+    ]
+  },
+  "diabetes-food-safety-navigator": {
+    "code": "01.2",
+    "label": "Diabetes Food Safety Navigator — Clinical RAG",
+    "caption": "Scope guard gate -> pgvector retrieval -> rerank -> citation-verified response",
+    "strokes": [
+      { "role": "muted", "points": [[8, 10], [24, 10], [24, 50], [8, 50], [8, 10]] },
+      { "role": "ink", "points": [[11, 16], [21, 16]] },
+      { "role": "ink", "points": [[11, 22], [21, 22]] },
+      { "role": "ink", "points": [[11, 28], [19, 28]] },
+      { "role": "ink", "points": [[11, 34], [21, 34]] },
+      { "role": "ink", "points": [[11, 40], [18, 40]] },
+      { "role": "accent", "points": [[33, 12], [49, 12], [49, 24], [33, 24], [33, 12]] },
+      { "role": "accent", "points": [[37, 15], [45, 21]] },
+      { "role": "accent", "points": [[45, 15], [37, 21]] },
+      { "role": "ink", "points": [[33, 32], [49, 32], [49, 46], [33, 46], [33, 32]] },
+      { "role": "muted", "points": [[24, 18], [33, 18]] },
+      { "role": "muted", "points": [[24, 39], [33, 39]] },
+      { "role": "ink", "points": [[49, 39], [58, 39]] },
+      { "role": "ink", "points": [[58, 28], [74, 28], [74, 48], [58, 48], [58, 28]] },
+      { "role": "accent", "points": [[74, 38], [82, 38]] },
+      { "role": "ink", "points": [[82, 30], [92, 30], [92, 46], [82, 46], [82, 30]] },
+      { "role": "accent", "points": [[84, 38], [87, 41], [90, 35]] }
+    ]
+  },
+  "ai-investment-advisory-system": {
+    "code": "01.3",
+    "label": "AI Investment Advisory — Quantitative Pipeline",
+    "caption": "Walk-forward return series -> Black-Litterman frontier -> PPO/SAC allocation weights",
+    "strokes": [
+      { "role": "muted", "points": [[10, 46], [90, 46]] },
+      { "role": "muted", "points": [[10, 12], [10, 46]] },
+      { "role": "ink", "points": [[12, 40], [20, 34], [28, 36], [36, 26], [44, 29], [52, 20]] },
+      { "role": "accent", "points": [[52, 20], [60, 16], [68, 22], [76, 14], [86, 12]] },
+      { "role": "muted", "points": [[52, 12], [52, 46]] },
+      { "role": "ink", "points": [[60, 46], [60, 34], [65, 34], [65, 46]] },
+      { "role": "ink", "points": [[69, 46], [69, 28], [74, 28], [74, 46]] },
+      { "role": "accent", "points": [[78, 46], [78, 24], [83, 24], [83, 46]] }
+    ]
+  },
+  "aether-aerodynamic-surrogate": {
+    "code": "02.1",
+    "label": "AETHER — Fourier Neural Operator",
+    "caption": "2D airfoil pressure profile + boundary streamlines + spectral operator modes",
+    "strokes": [
+      { "role": "muted", "points": [[8, 13], [36, 13], [54, 17], [92, 18]] },
+      { "role": "muted", "points": [[8, 21], [28, 21], [44, 19], [66, 23], [92, 24]] },
+      { "role": "accent", "points": [[24, 30], [32, 24], [48, 23], [68, 28], [76, 31], [54, 33], [32, 33], [24, 30]] },
+      { "role": "muted", "points": [[8, 38], [28, 38], [46, 40], [70, 36], [92, 36]] },
+      { "role": "muted", "points": [[8, 45], [36, 45], [58, 44], [92, 44]] },
+      { "role": "ink", "points": [[12, 52], [88, 52]] },
+      { "role": "ink", "points": [[18, 52], [18, 48]] },
+      { "role": "ink", "points": [[24, 52], [24, 46]] },
+      { "role": "accent", "points": [[30, 52], [30, 45]] },
+      { "role": "ink", "points": [[36, 52], [36, 48]] },
+      { "role": "ink", "points": [[42, 52], [42, 49]] }
+    ]
+  },
+  "aerial-scene-classification": {
+    "code": "02.2",
+    "label": "Aerial Scene Benchmark — 5-Model Ensemble",
+    "caption": "Overhead tile grid -> 5-backbone probability fusion -> calibrated 11-class output",
+    "strokes": [
+      { "role": "ink", "points": [[10, 12], [40, 12], [40, 48], [10, 48], [10, 12]] },
+      { "role": "muted", "points": [[20, 12], [20, 48]] },
+      { "role": "muted", "points": [[30, 12], [30, 48]] },
+      { "role": "muted", "points": [[10, 24], [40, 24]] },
+      { "role": "muted", "points": [[10, 36], [40, 36]] },
+      { "role": "accent", "points": [[20, 24], [30, 24], [30, 36], [20, 36], [20, 24]] },
+      { "role": "muted", "points": [[40, 16], [56, 30]] },
+      { "role": "muted", "points": [[40, 23], [56, 30]] },
+      { "role": "accent", "points": [[40, 30], [56, 30]] },
+      { "role": "muted", "points": [[40, 37], [56, 30]] },
+      { "role": "muted", "points": [[40, 44], [56, 30]] },
+      { "role": "ink", "points": [[56, 22], [72, 22], [72, 38], [56, 38], [56, 22]] },
+      { "role": "accent", "points": [[72, 30], [90, 30]] },
+      { "role": "ink", "points": [[82, 22], [90, 22], [90, 38], [82, 38]] }
+    ]
+  },
+  "cv-multi-stage-recognition": {
+    "code": "02.3",
+    "label": "Multi-Stage Animal Recognition — 4-Stage CV",
+    "caption": "Stage 0 fixed splits -> classification -> U-Net mask -> Faster R-CNN ROI -> species head",
+    "strokes": [
+      { "role": "ink", "points": [[8, 22], [22, 22], [22, 38], [8, 38], [8, 22]] },
+      { "role": "ink", "points": [[29, 22], [43, 22], [43, 38], [29, 38], [29, 22]] },
+      { "role": "accent", "points": [[50, 20], [66, 20], [66, 40], [50, 40], [50, 20]] },
+      { "role": "ink", "points": [[73, 22], [89, 22], [89, 38], [73, 38], [73, 22]] },
+      { "role": "muted", "points": [[22, 30], [29, 30]] },
+      { "role": "muted", "points": [[43, 30], [50, 30]] },
+      { "role": "muted", "points": [[66, 30], [73, 30]] },
+      { "role": "accent", "points": [[53, 24], [63, 24], [63, 36], [53, 36], [53, 24]] },
+      { "role": "muted", "points": [[8, 46], [89, 46]] }
+    ]
+  },
+  "fos-operating-system": {
+    "code": "03.1",
+    "label": "FOS Operating System — Kernel & Memory",
+    "caption": "User space / syscalls -> trap gate -> paging & scheduler -> x86 boot layer",
+    "strokes": [
+      { "role": "ink", "points": [[14, 10], [86, 10], [86, 20], [14, 20], [14, 10]] },
+      { "role": "ink", "points": [[14, 24], [48, 24], [48, 36], [14, 36], [14, 24]] },
+      { "role": "ink", "points": [[52, 24], [86, 24], [86, 36], [52, 36], [52, 24]] },
+      { "role": "muted", "points": [[14, 40], [86, 40], [86, 50], [14, 50], [14, 40]] },
+      { "role": "accent", "points": [[31, 20], [31, 24]] },
+      { "role": "accent", "points": [[69, 20], [69, 24]] },
+      { "role": "accent", "points": [[50, 36], [50, 40]] },
+      { "role": "muted", "points": [[22, 15], [40, 15]] },
+      { "role": "muted", "points": [[60, 15], [78, 15]] }
+    ]
+  },
+  "eog-eye-tracker": {
+    "code": "03.2",
+    "label": "EOG Eye Tracker — 5-Class Gaze Vector",
+    "caption": "Electrooculography step trace -> feature window -> 5-class directional gaze cross",
+    "strokes": [
+      { "role": "ink", "points": [[10, 30], [22, 30], [22, 18], [32, 18], [32, 30], [40, 30], [40, 42], [48, 42], [48, 30]] },
+      { "role": "muted", "points": [[10, 30], [50, 30]] },
+      { "role": "ink", "points": [[72, 14], [72, 46]] },
+      { "role": "ink", "points": [[56, 30], [88, 30]] },
+      { "role": "accent", "points": [[66, 24], [78, 24], [78, 36], [66, 36], [66, 24]] },
+      { "role": "accent", "points": [[72, 14], [70, 18]] },
+      { "role": "accent", "points": [[72, 14], [74, 18]] },
+      { "role": "accent", "points": [[88, 30], [84, 28]] },
+      { "role": "accent", "points": [[88, 30], [84, 32]] }
+    ]
+  },
+  "signal-processing-framework": {
+    "code": "03.3",
+    "label": "Signal Processing — FFT & FIR Workbench",
+    "caption": "Discrete time sample series -> recursive Cooley-Tukey FFT magnitude bins",
+    "strokes": [
+      { "role": "muted", "points": [[8, 22], [46, 22]] },
+      { "role": "ink", "points": [[8, 22], [12, 14], [16, 28], [20, 12], [24, 30], [28, 16], [32, 26], [36, 15], [40, 27], [46, 22]] },
+      { "role": "accent", "points": [[46, 22], [54, 22]] },
+      { "role": "muted", "points": [[54, 46], [92, 46]] },
+      { "role": "ink", "points": [[58, 46], [58, 34]] },
+      { "role": "ink", "points": [[64, 46], [64, 28]] },
+      { "role": "accent", "points": [[70, 46], [70, 12]] },
+      { "role": "ink", "points": [[76, 46], [76, 30]] },
+      { "role": "accent", "points": [[82, 46], [82, 20]] },
+      { "role": "ink", "points": [[88, 46], [88, 38]] }
+    ]
+  },
+  "stormy-pools-construction": {
+    "code": "04.1",
+    "label": "Stormy Pools — Blueprint Layout",
+    "caption": "Architectural pool basin -> coping perimeter -> grid deck & dimension ticks",
+    "strokes": [
+      { "role": "muted", "points": [[12, 12], [88, 12], [88, 48], [12, 48], [12, 12]] },
+      { "role": "ink", "points": [[20, 18], [76, 18], [76, 42], [20, 42], [20, 18]] },
+      { "role": "accent", "points": [[24, 22], [62, 22], [62, 38], [24, 38], [24, 22]] },
+      { "role": "muted", "points": [[66, 22], [72, 22]] },
+      { "role": "muted", "points": [[66, 27], [72, 27]] },
+      { "role": "muted", "points": [[66, 32], [72, 32]] },
+      { "role": "muted", "points": [[66, 37], [72, 37]] },
+      { "role": "accent", "points": [[20, 52], [76, 52]] }
+    ]
+  }
+}

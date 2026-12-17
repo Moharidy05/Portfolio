@@ -1,0 +1,13 @@
+---
+export interface Props {
+  label: string;
+  detail: string;
+}
+
+const { label, detail } = Astro.props;
+---
+
+<div class="placeholder-notice">
+  <span class="label-mono">{label}</span>
+  <p>{detail}</p>
+</div>

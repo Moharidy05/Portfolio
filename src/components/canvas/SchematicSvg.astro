@@ -1,0 +1,36 @@
+---
+import { getSchematic, strokeToSvgPath } from './schematics';
+
+export interface Props {
+  slug: string;
+  variant?: 'plate' | 'glyph';
+  decorative?: boolean;
+}
+
+const { slug, variant = 'plate', decorative = false } = Astro.props;
+const schematic = getSchematic(slug);
+const strokeWidth = variant === 'glyph' ? 2.2 : 1.35;
+---
+
+<svg
+  viewBox="0 0 100 60"
+  class:list={['schematic-svg', { 'schematic-svg--glyph': variant === 'glyph' }]}
+  fill="none"
+  role={decorative ? undefined : 'img'}
+  aria-hidden={decorative ? 'true' : undefined}
+  aria-label={decorative ? undefined : schematic.label}
+  data-schematic-svg={variant === 'plate' ? '' : undefined}
+>
+  {
+    schematic.strokes.map((stroke) => (
+      <path
+        d={strokeToSvgPath(stroke.points)}
+        data-role={stroke.role}
+        stroke-width={strokeWidth}
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+        vector-effect="non-scaling-stroke"
+      />
+    ))
+  }
+</svg>

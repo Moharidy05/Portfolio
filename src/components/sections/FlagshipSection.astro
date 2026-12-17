@@ -1,0 +1,105 @@
+---
+import Button from '@/components/ui/Button.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+import SchematicSvg from '@/components/canvas/SchematicSvg.astro';
+import { getSchematic } from '@/components/canvas/schematics';
+import type { ProjectRecord } from '@/lib/content';
+
+export interface Props {
+  flagships: readonly ProjectRecord[];
+}
+
+const { flagships } = Astro.props;
+---
+
+<section class="section-block section-block--first" id="flagships">
+  <div class="container">
+    <SectionHead
+      kicker="Chapter 00 / Primary Case Studies"
+      title="Flagship Engineering Dossiers"
+      note={`${String(flagships.length).padStart(2, '0')} flagship systems`}
+      headingId="flagships-heading"
+    />
+
+    <div class="flagship-list">
+      {
+        flagships.map((project) => {
+          const schematic = getSchematic(project.slug);
+          return (
+            <article class="flagship-item">
+              <div class="flagship-head">
+                <div>
+                  <div class="flagship-meta-row">
+                    <span class="label-mono flagship-code">
+                      {project.code} / {project.chapterTitle}
+                    </span>
+                    <StatusBadge status={project.status} />
+                  </div>
+                  <h3 class="flagship-title">
+                    <a href={`/projects/${project.slug}`}>{project.title}</a>
+                  </h3>
+                  <p class="flagship-lede">{project.tagline}</p>
+                </div>
+
+                <Button href={`/projects/${project.slug}`} variant="solid">
+                  Read dossier &rarr;
+                </Button>
+              </div>
+
+              <div class="flagship-body">
+                <figure class="figure-plate">
+                  <div class="figure-plate-canvas">
+                    <SchematicSvg slug={project.slug} variant="plate" />
+                  </div>
+                  <figcaption class="figure-plate-caption">
+                    FIG {project.code} &mdash; {schematic.caption}
+                  </figcaption>
+                </figure>
+
+                <div>
+                  <dl class="spec-dl">
+                    <div class="spec-dl-row">
+                      <dt>Summary</dt>
+                      <dd>{project.summaryQuote}</dd>
+                    </div>
+                    <div class="spec-dl-row">
+                      <dt>Domain</dt>
+                      <dd>{project.domains.join(' · ')}</dd>
+                    </div>
+                    <div class="spec-dl-row">
+                      <dt>Timeline</dt>
+                      <dd>{project.dateRange}</dd>
+                    </div>
+                    <div class="spec-dl-row">
+                      <dt>Role</dt>
+                      <dd>
+                        {project.roleSummary}
+                        {project.roleDetail ? ` — ${project.roleDetail}` : ''}
+                      </dd>
+                    </div>
+                    <div class="spec-dl-row">
+                      <dt>Core Stack</dt>
+                      <dd class="mono-data">{project.techStack.slice(0, 8).join(', ')}</dd>
+                    </div>
+                  </dl>
+
+                  <div class="flagship-footer-actions">
+                    <Button href={`/projects/${project.slug}`} variant="outline">
+                      Architecture &amp; limits
+                    </Button>
+                    {project.repoUrl && (
+                      <Button href={project.repoUrl} variant="outline" external>
+                        View on GitHub &rarr;
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

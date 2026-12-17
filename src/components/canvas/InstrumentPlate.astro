@@ -1,0 +1,63 @@
+---
+import SchematicSvg from './SchematicSvg.astro';
+import { getSchematic } from './schematics';
+
+export interface PlateTab {
+  slug: string;
+  code: string;
+  label: string;
+}
+
+export interface Props {
+  slotId: 'hero' | 'register' | 'detail';
+  slug: string;
+  tabs?: readonly PlateTab[];
+  modeLabel?: string;
+}
+
+const { slotId, slug, tabs = [], modeLabel = '2D / ORTHO' } = Astro.props;
+const schematic = getSchematic(slug);
+---
+
+<figure
+  class="instrument-plate"
+  data-instrument-plate={slotId}
+  data-active-slug={slug}
+>
+  <div class="plate-head">
+    <div class="plate-id">
+      <span class="plate-code" data-plate-code>{schematic.code}</span>
+      <span class="plate-name" data-plate-name>{schematic.label}</span>
+    </div>
+
+    {
+      tabs.length > 0 && (
+        <div class="plate-tabs" role="group" aria-label="Select flagship schematic">
+          {tabs.map((tab) => (
+            <button
+              type="button"
+              class:list={['plate-tab', { 'is-active': tab.slug === slug }]}
+              aria-pressed={tab.slug === slug ? 'true' : 'false'}
+              data-plate-tab={tab.slug}
+              title={tab.label}
+            >
+              {tab.code}
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <div class="plate-viewport" data-plate-viewport>
+    <div class="plate-svg-layer" data-plate-svg-layer>
+      <SchematicSvg slug={slug} variant="plate" />
+    </div>
+    <div class="plate-webgl-layer" data-plate-webgl-layer aria-hidden="true"></div>
+  </div>
+
+  <figcaption class="plate-foot">
+    <span class="plate-caption" data-plate-caption>{schematic.caption}</span>
+    <span class="plate-mode" data-plate-mode>{modeLabel}</span>
+  </figcaption>
+</figure>

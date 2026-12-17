@@ -1,0 +1,44 @@
+---
+export interface Props {
+  href?: string;
+  variant?: 'outline' | 'solid' | 'inverted' | 'inverted-solid';
+  external?: boolean;
+  disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'outline',
+  external = false,
+  disabled = false,
+  type = 'button',
+  class: extraClass = '',
+} = Astro.props;
+
+const variantClass = variant === 'outline' ? '' : `btn--${variant}`;
+const disabledClass = disabled ? 'btn--disabled' : '';
+const classes = ['btn', variantClass, disabledClass, extraClass].filter(Boolean).join(' ');
+---
+
+{
+  href && !disabled ? (
+    <a
+      href={href}
+      class={classes}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
+      <slot />
+    </a>
+  ) : href && disabled ? (
+    <span class={classes} aria-disabled="true">
+      <slot />
+    </span>
+  ) : (
+    <button type={type} class={classes} disabled={disabled}>
+      <slot />
+    </button>
+  )
+}
