@@ -5,7 +5,6 @@ export const AUTHOR_PROFILE = {
   title: 'Machine Learning Engineer',
   location: 'Cairo, Egypt',
   availability: 'Open to ML internships and research engineering roles',
-  cvUrl: '/cv/Mohamed_Hany_Haridy_CV.pdf',
 } as const;
 
 export const EXPERIENCE: readonly ExperienceItem[] = [
@@ -102,14 +101,8 @@ export const CONTACTS: readonly ContactItem[] = [
   },
   {
     label: 'LinkedIn',
-    display: 'linkedin.com/in/moharidy',
-    href: 'https://www.linkedin.com/in/moharidy/',
+    display: 'linkedin.com/in/mohamedhanyharidy',
+    href: 'https://www.linkedin.com/in/mohamedhanyharidy/',
     external: true,
-  },
-  {
-    label: 'Curriculum Vitae',
-    display: 'Mohamed_Hany_Haridy_CV.pdf',
-    href: '/cv/Mohamed_Hany_Haridy_CV.pdf',
-    external: false,
   },
 ] as const;

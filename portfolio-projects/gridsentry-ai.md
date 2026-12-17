@@ -7,7 +7,7 @@ date_range: "2026"
 role: "Team [VERIFY] — 4-pillar architecture credited on CV; team size and individual ownership not documented"
 status: "Active"
 tech_stack: ["Python", "Apache Kafka", "TimescaleDB", "Apache Parquet", "PyTorch", "Prophet", "LSTM", "Isolation Forest", "Autoencoder", "SHAP", "LangChain", "ChromaDB", "FastAPI", "Streamlit", "Docker", "MLflow"]
-repo_url: ""
+repo_url: "https://github.com/Michael-Samy0/DEPI-Graduation-Project"
 featured: true
 ---
 
@@ -61,7 +61,7 @@ These are SRS targets for the full deployment; the prototype replays a subset of
 
 ## Links & Media
 
-- Repository: `[ADD LINK]`
+- Repository: https://github.com/Michael-Samy0/DEPI-Graduation-Project
 - Assets / Screenshots found: `gridsentry-ai.html` (local portfolio case study); inline SVG pipeline diagram and the `farm-canvas` Three.js farm simulation in `Test.zip` → `Test/index.html` / `gridsentry-ai.html`; `Aegis-Grid Technical Proposal.pdf` (5-page proposal, local)
 
 ## Notes / Verification Needed
@@ -70,4 +70,3 @@ These are SRS targets for the full deployment; the prototype replays a subset of
 - **[VERIFY] RAG corpus size conflict:** The CV says "LangChain/ChromaDB RAG assistant indexing 10,000+ pages of manuals" and the proposal lists 10,000+ pages as the knowledge base, but the proposal's Phase 3 says "Parse 3–4 sample PDF manuals" and the portfolio case study's limitations state the vector knowledge base is populated from "a limited sample of manuals, not the full 50 GB corpus described in the SRS". Do not claim 10,000+ indexed pages until confirmed.
 - **[VERIFY] Role and team size:** The proposal addresses "the team" in a competition context and the CV says "Architected a 4-pillar … pipeline", but no source states team size or which pillars/components Mohamed personally owned.
 - **[VERIFY] Stack alternatives:** The proposal lists options (TimescaleDB *or* InfluxDB; ChromaDB *or* Pinecone; Streamlit *or* React + D3), while the portfolio and CV settle on TimescaleDB, ChromaDB, and Streamlit. Confirm the stack that was actually implemented.
-- **[VERIFY] Missing links and metadata:** No repository URL, live demo URL, screenshot, or date range beyond "2026" was found in the local sources.

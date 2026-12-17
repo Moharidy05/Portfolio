@@ -11,7 +11,7 @@ Portfolio-ready project write-ups for **Mohamed Hany** (Machine Learning Enginee
 
 | Project | Domain | Core Stack | Role | Source (Portfolio/CV/Both) | Link |
 |---|---|---|---|---|---|
-| [GridSentry AI](gridsentry-ai.md) | ML, Data Engineering, Renewable Energy | Python, Kafka, TimescaleDB, Parquet, PyTorch, Prophet, LSTM, SHAP, LangChain, ChromaDB, FastAPI, Streamlit | Team `[VERIFY]` — 4-pillar architecture credited; ownership split not documented | Both | `ADD LINK` |
+| [GridSentry AI](gridsentry-ai.md) | ML, Data Engineering, Renewable Energy | Python, Kafka, TimescaleDB, Parquet, PyTorch, Prophet, LSTM, SHAP, LangChain, ChromaDB, FastAPI, Streamlit | Team `[VERIFY]` — 4-pillar architecture credited; ownership split not documented | Both | [Repo](https://github.com/Michael-Samy0/DEPI-Graduation-Project) |
 | [Diabetes Food Safety Navigator](diabetes-food-safety-navigator.md) | Generative AI, Clinical RAG, Full-Stack | Python, FastAPI, Supabase, PostgreSQL, pgvector, Gemini API, React, Streamlit, pytest | Solo `[VERIFY]` — full-stack RAG, API, guardrails, evaluation, UIs | Both | [Repo](https://github.com/Moharidy05/Instant-ODC) |
 | [AETHER — AI-Accelerated Aerodynamic Simulation](aether-aerodynamic-surrogate.md) | Scientific Computing, Machine Learning | Python, PyTorch, CUDA, FNO, OpenFOAM, ONNX, TensorRT, FastAPI, Docker, MLflow | Team — 6-member Agile team; FNO and MLOps work credited | CV | `ADD LINK` |
 | [AI-Driven Investment Advisory System](ai-investment-advisory-system.md) | Machine Learning, Quantitative Finance | Python, XGBoost, LightGBM, PyTorch, LSTM, Temporal Transformers, PPO/SAC, Black-Litterman, SHAP | Not specified `[VERIFY]` | CV | `ADD LINK` |
@@ -74,4 +74,4 @@ These roles frame the project entries above and are not separate project files:
 | 14 | EOG Eye Tracker | No accuracy/metrics despite "high-accuracy training" claim; two-file repo without README; "cursor control" claim vs label-only GUI snippet; date/role missing. |
 | 15 | Signal Processing Framework | **Interface conflict:** Tkinter desktop GUI (legacy pages) vs menu-driven NumPy/Matplotlib tool (`PROJECTS.md`); no tests/benchmarks; date/role missing. |
 | 16 | Stormy Pools Construction | **Role/ownership:** ALX capstone; code on `Moharidy05/webstack-portfolio`; React not confirmed; dates inferred from ALX tenure. |
-| 17 | Unmatched Repos | Public repo links absent for GridSentry AI, AETHER, and AI-Driven Investment Advisory System. |
+| 17 | Unmatched Repos | Public repo links absent for AETHER and AI-Driven Investment Advisory System. |

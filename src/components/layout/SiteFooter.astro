@@ -13,6 +13,7 @@ import { AUTHOR_PROFILE, CONTACTS } from '@/lib/content';
         CONTACTS.map((item) => (
           <a
             href={item.href}
+            aria-label={`${item.label}: ${item.display}`}
             target={item.external ? '_blank' : undefined}
             rel={item.external ? 'noopener noreferrer' : undefined}
           >

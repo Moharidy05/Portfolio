@@ -20,6 +20,7 @@ import { AUTHOR_PROFILE, CONTACTS } from '@/lib/content';
             <a
               href={item.href}
               class="contact-value"
+              aria-label={`${item.label}: ${item.display}`}
               target={item.external ? '_blank' : undefined}
               rel={item.external ? 'noopener noreferrer' : undefined}
             >
@@ -28,6 +29,10 @@ import { AUTHOR_PROFILE, CONTACTS } from '@/lib/content';
           </div>
         ))
       }
+      <div class="contact-row">
+        <span class="label-mono">Location</span>
+        <span class="contact-value">{AUTHOR_PROFILE.location}</span>
+      </div>
     </div>
   </div>
 </section>
