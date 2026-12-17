@@ -1,7 +1,6 @@
 ---
 import Button from '@/components/ui/Button.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
-import StatusBadge from '@/components/ui/StatusBadge.astro';
 import SchematicSvg from '@/components/canvas/SchematicSvg.astro';
 import { getSchematic } from '@/components/canvas/schematics';
 import type { ProjectRecord } from '@/lib/content';
@@ -13,13 +12,12 @@ export interface Props {
 const { flagships } = Astro.props;
 ---
 
-<section class="section-block section-block--first" id="flagships">
+<section class="section-block section-block--first" id="work">
   <div class="container">
     <SectionHead
-      kicker="Chapter 00 / Primary Case Studies"
-      title="Flagship Engineering Dossiers"
-      note={`${String(flagships.length).padStart(2, '0')} flagship systems`}
-      headingId="flagships-heading"
+      title="Selected Work"
+      note={`${flagships.length} featured`}
+      headingId="work-heading"
     />
 
     <div class="flagship-list">
@@ -31,10 +29,7 @@ const { flagships } = Astro.props;
               <div class="flagship-head">
                 <div>
                   <div class="flagship-meta-row">
-                    <span class="label-mono flagship-code">
-                      {project.code} / {project.chapterTitle}
-                    </span>
-                    <StatusBadge status={project.status} />
+                    <span class="label-mono flagship-code">{project.chapterTitle}</span>
                   </div>
                   <h3 class="flagship-title">
                     <a href={`/projects/${project.slug}`}>{project.title}</a>
@@ -43,7 +38,7 @@ const { flagships } = Astro.props;
                 </div>
 
                 <Button href={`/projects/${project.slug}`} variant="solid">
-                  Read dossier &rarr;
+                  View &rarr;
                 </Button>
               </div>
 
@@ -52,45 +47,28 @@ const { flagships } = Astro.props;
                   <div class="figure-plate-canvas">
                     <SchematicSvg slug={project.slug} variant="plate" />
                   </div>
-                  <figcaption class="figure-plate-caption">
-                    FIG {project.code} &mdash; {schematic.caption}
-                  </figcaption>
+                  <figcaption class="figure-plate-caption">{schematic.caption}</figcaption>
                 </figure>
 
                 <div>
                   <dl class="spec-dl">
                     <div class="spec-dl-row">
-                      <dt>Summary</dt>
-                      <dd>{project.summaryQuote}</dd>
-                    </div>
-                    <div class="spec-dl-row">
                       <dt>Domain</dt>
                       <dd>{project.domains.join(' · ')}</dd>
                     </div>
                     <div class="spec-dl-row">
-                      <dt>Timeline</dt>
-                      <dd>{project.dateRange}</dd>
-                    </div>
-                    <div class="spec-dl-row">
-                      <dt>Role</dt>
-                      <dd>
-                        {project.roleSummary}
-                        {project.roleDetail ? ` — ${project.roleDetail}` : ''}
-                      </dd>
-                    </div>
-                    <div class="spec-dl-row">
-                      <dt>Core Stack</dt>
+                      <dt>Stack</dt>
                       <dd class="mono-data">{project.techStack.slice(0, 8).join(', ')}</dd>
                     </div>
                   </dl>
 
                   <div class="flagship-footer-actions">
                     <Button href={`/projects/${project.slug}`} variant="outline">
-                      Architecture &amp; limits
+                      Read more &rarr;
                     </Button>
                     {project.repoUrl && (
                       <Button href={project.repoUrl} variant="outline" external>
-                        View on GitHub &rarr;
+                        GitHub &rarr;
                       </Button>
                     )}
                   </div>

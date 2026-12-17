@@ -2,9 +2,8 @@ import type { ContactItem, EducationItem, ExperienceItem, SkillGroup } from './t
 
 export const AUTHOR_PROFILE = {
   name: 'Mohamed Hany',
-  title: 'Machine Learning Engineer',
   location: 'Cairo, Egypt',
-  availability: 'Open to ML internships and research engineering roles',
+  availability: 'Open to internships and research engineering roles',
 } as const;
 
 export const EXPERIENCE: readonly ExperienceItem[] = [

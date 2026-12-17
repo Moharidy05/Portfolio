@@ -22,7 +22,6 @@ export interface ProjectFrontmatter {
   tagline: string;
   domain: string;
   date_range: string;
-  role: string;
   status: string;
   tech_stack: string[];
   repo_url: string;
@@ -40,9 +39,6 @@ export interface ProjectRecord {
   code: string;
   dateRange: string;
   datePending: boolean;
-  roleSummary: string;
-  roleDetail: string;
-  rolePending: boolean;
   status: ProjectStatus;
   techStack: string[];
   repoUrl: string;

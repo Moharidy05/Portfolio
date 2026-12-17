@@ -4,7 +4,6 @@ slug: "gridsentry-ai"
 tagline: "Hybrid wind-and-solar grid platform that unifies 24–48h output forecasting, unsupervised anomaly detection with SHAP attribution, and citation-grounded repair guidance in one streaming pipeline."
 domain: "Machine Learning | Data Engineering | Renewable Energy"
 date_range: "2026"
-role: "Team [VERIFY] — 4-pillar architecture credited on CV; team size and individual ownership not documented"
 status: "Active"
 tech_stack: ["Python", "Apache Kafka", "TimescaleDB", "Apache Parquet", "PyTorch", "Prophet", "LSTM", "Isolation Forest", "Autoencoder", "SHAP", "LangChain", "ChromaDB", "FastAPI", "Streamlit", "Docker", "MLflow"]
 repo_url: "https://github.com/Michael-Samy0/DEPI-Graduation-Project"

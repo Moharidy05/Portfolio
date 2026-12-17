@@ -4,7 +4,6 @@ slug: "signal-processing-framework"
 tagline: "A from-scratch DSP workbench implementing recursive Cooley–Tukey FFT, DFT, FIR filter design, convolution, correlation, and quantization in Python."
 domain: "Signal Processing | Desktop Tooling"
 date_range: "Unknown [VERIFY]"
-role: "Solo [VERIFY] — role not explicitly stated in sources"
 status: "Completed"
 tech_stack: ["Python", "NumPy", "Matplotlib", "Tkinter"]
 repo_url: "https://github.com/Moharidy05/Digital-Signal-Processing"

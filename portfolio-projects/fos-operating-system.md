@@ -4,7 +4,6 @@ slug: "fos-operating-system"
 tagline: "A modular C and Assembly operating-system project for Bochs with boot code, memory management, scheduling, traps, and a user environment."
 domain: "Systems Programming | Operating Systems"
 date_range: "Unknown [VERIFY]"
-role: "Team [VERIFY] — repository history shows multiple contributors; individual subsystem ownership is not identified (PROJECTS.md describes it as a solo course project)"
 status: "Completed"
 tech_stack: ["C", "Assembly", "Perl", "GNU Make", "Bochs", "GDB"]
 repo_url: "https://github.com/Moharidy05/FOS"

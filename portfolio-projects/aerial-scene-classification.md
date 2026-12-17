@@ -4,7 +4,6 @@ slug: "aerial-scene-classification"
 tagline: "A benchmark of custom and transfer-learning models for 11-class aerial imagery, with a five-model calibrated ensemble reaching 98.87% accuracy."
 domain: "Machine Learning | Computer Vision"
 date_range: "Unknown [VERIFY]"
-role: "Team — contributed to pipeline documentation and integration; individual model ownership is attributed in the repository README; ensemble-level submission"
 status: "Completed"
 tech_stack: ["Python", "PyTorch", "torchvision", "scikit-learn", "NumPy", "pandas", "Pillow", "Matplotlib", "Seaborn", "tqdm"]
 repo_url: "https://github.com/Moharidy05/Neural-Networks-Proj"

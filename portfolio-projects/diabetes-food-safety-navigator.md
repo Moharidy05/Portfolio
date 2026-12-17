@@ -4,7 +4,6 @@ slug: "diabetes-food-safety-navigator"
 tagline: "Retrieval-grounded clinical QA that answers diabetes food-safety questions strictly from indexed ADA 2026 guidance and refuses anything outside its scope."
 domain: "Generative AI | Clinical RAG | Full-Stack"
 date_range: "Aug 2026"
-role: "Solo [VERIFY] — full-stack RAG pipeline, FastAPI backend, safety guardrails, evaluation, and React/Streamlit interfaces"
 status: "Completed"
 tech_stack: ["Python", "FastAPI", "Uvicorn", "PostgreSQL", "Supabase", "pgvector", "Gemini API", "LangChain", "React", "Streamlit", "pytest", "SQL"]
 repo_url: "https://github.com/Moharidy05/Instant-ODC"

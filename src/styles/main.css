@@ -2,7 +2,7 @@
 @import './base.css';
 
 /* ============================================================
-   THE ENGINEERING DOSSIER — Layout & Component Styles
+   PORTFOLIO — Minimalist Technical Layout & Component Styles
    Strict 5-hex palette, zero blur/glow/shadow, 12-col Swiss grid
    ============================================================ */
 
@@ -873,10 +873,10 @@
 .register-row {
   position: relative;
   display: grid;
-  grid-template-columns: 64px 1.1fr 1.6fr auto;
-  gap: var(--space-4);
-  align-items: center;
-  padding: var(--space-4) var(--space-3);
+  grid-template-columns: minmax(180px, 0.95fr) minmax(0, 1.85fr) auto;
+  gap: var(--space-5);
+  align-items: baseline;
+  padding: var(--space-5) var(--space-3);
   border-bottom: var(--border-hairline);
   text-decoration: none;
   color: var(--ink);
@@ -958,7 +958,11 @@
   font-size: var(--t-small);
   line-height: 1.5;
   color: var(--ink-muted);
-  max-width: 52ch;
+  max-width: 56ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .reg-go {
@@ -1003,24 +1007,21 @@
 
 @media (max-width: 640px) {
   .register-row {
-    grid-template-columns: 56px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "code title go"
-      "desc desc desc";
+      "title go"
+      "desc desc";
     gap: var(--space-2) var(--space-3);
-    padding-inline: var(--space-2);
+    padding: var(--space-4) var(--space-2);
   }
 
-  .reg-code-col {
-    grid-area: code;
-  }
-
-  .reg-title-col {
+  .reg-title {
     grid-area: title;
   }
 
   .reg-desc {
     grid-area: desc;
+    -webkit-line-clamp: 2;
   }
 
   .reg-go {
@@ -1099,10 +1100,10 @@
 }
 
 /* ============================================================
-   8. Project Detail / Case Study Pages
+   8. Project Detail Pages
    ============================================================ */
-.dossier-header {
-  padding-block: var(--space-7) var(--space-7);
+.project-header {
+  padding-block: var(--space-8) var(--space-7);
   border-bottom: var(--border-structure);
   background: var(--paper);
 }
@@ -1129,7 +1130,7 @@
   color: var(--accent);
 }
 
-.dossier-title {
+.project-title {
   font-size: clamp(2.125rem, 5vw, 3.75rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -1137,88 +1138,37 @@
   margin-bottom: var(--space-4);
 }
 
-.dossier-tagline {
+.project-tagline {
   font-size: var(--t-lede);
   line-height: 1.55;
   color: var(--ink-muted);
   max-width: 60ch;
-  margin-bottom: var(--space-6);
-}
-
-.dossier-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: var(--border-hairline);
-  background: var(--surface);
   margin-bottom: var(--space-5);
 }
 
-.dossier-meta-cell {
-  padding: var(--space-4);
-  border-right: var(--border-hairline);
+.project-meta-strip {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-3);
+  border-top: var(--border-hairline);
+  border-bottom: var(--border-hairline);
+  margin-bottom: var(--space-5);
 }
 
-.dossier-meta-cell:last-child {
-  border-right: 0;
-}
-
-.dossier-meta-val {
-  font-size: var(--t-small);
-  line-height: 1.45;
-  color: var(--ink);
-}
-
-.dossier-meta-val--pending {
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  color: var(--ink-muted);
-}
-
-.dossier-actions {
+.project-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
 }
 
-@media (max-width: 900px) {
-  .dossier-meta-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .dossier-meta-cell:nth-child(2) {
-    border-right: 0;
-  }
-
-  .dossier-meta-cell:nth-child(1),
-  .dossier-meta-cell:nth-child(2) {
-    border-bottom: var(--border-hairline);
-  }
-}
-
-@media (max-width: 640px) {
-  .dossier-meta-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .dossier-meta-cell {
-    border-right: 0;
-    border-bottom: var(--border-hairline);
-  }
-
-  .dossier-meta-cell:last-child {
-    border-bottom: 0;
-  }
-}
-
 /* Case study two-column shell: 200px sticky rail + 760px prose */
-.dossier-body-shell {
+.project-body-shell {
   padding-block: var(--space-8);
 }
 
-.dossier-layout {
+.project-layout {
   display: grid;
   grid-template-columns: 200px minmax(0, var(--container-narrow));
   gap: var(--space-8);
@@ -1277,7 +1227,7 @@
 }
 
 @media (max-width: 1099px) {
-  .dossier-layout {
+  .project-layout {
     grid-template-columns: minmax(0, var(--container-narrow));
   }
 
@@ -1286,13 +1236,13 @@
   }
 }
 
-.dossier-main {
+.project-main {
   display: flex;
   flex-direction: column;
   gap: var(--space-7);
 }
 
-.dossier-quote {
+.project-quote {
   padding: var(--space-5);
   background: var(--surface);
   border-left: 3px solid var(--accent);
@@ -1393,7 +1343,7 @@
 }
 
 /* Prev / Next pagination */
-.dossier-pagination {
+.project-pagination {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
@@ -1428,7 +1378,7 @@
 }
 
 @media (max-width: 640px) {
-  .dossier-pagination {
+  .project-pagination {
     grid-template-columns: 1fr;
   }
 

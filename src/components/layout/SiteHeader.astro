@@ -1,14 +1,13 @@
 ---
 export interface Props {
-  activeNav?: 'overview' | 'flagships' | 'register' | 'background' | 'contact';
+  activeNav?: 'work' | 'projects' | 'background' | 'contact';
 }
 
-const { activeNav = 'overview' } = Astro.props;
+const { activeNav = 'work' } = Astro.props;
 
 const navItems = [
-  { id: 'overview', label: 'Overview', href: '/#overview', hideXs: true },
-  { id: 'flagships', label: 'Flagships', href: '/#flagships', hideXs: false },
-  { id: 'register', label: 'Register', href: '/#register', hideXs: false },
+  { id: 'work', label: 'Work', href: '/#work', hideXs: false },
+  { id: 'projects', label: 'Projects', href: '/#projects', hideXs: false },
   { id: 'background', label: 'Background', href: '/#background', hideXs: true },
   { id: 'contact', label: 'Contact', href: '/#contact', hideXs: false },
 ] as const;

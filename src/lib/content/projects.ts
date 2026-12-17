@@ -32,44 +32,6 @@ function parseDateRange(raw: unknown): {
   return { dateRange: cleaned, datePending: hasVerify, hasVerify };
 }
 
-function parseRole(raw: unknown): {
-  roleSummary: string;
-  roleDetail: string;
-  rolePending: boolean;
-  hasVerify: boolean;
-} {
-  const text = String(raw ?? '').trim();
-  const hasVerify = /\[VERIFY\]/i.test(text);
-  const cleaned = text.replace(/\s*\[VERIFY\]/gi, '').trim();
-
-  if (!cleaned || /^not specified/i.test(cleaned)) {
-    return {
-      roleSummary: 'Role TBD',
-      roleDetail: '',
-      rolePending: true,
-      hasVerify,
-    };
-  }
-
-  const splitMatch = cleaned.match(/^(Team|Solo)\s*(?:[—–-]\s*(.+))?$/i);
-  if (splitMatch) {
-    const label = splitMatch[1][0].toUpperCase() + splitMatch[1].slice(1).toLowerCase();
-    return {
-      roleSummary: label,
-      roleDetail: (splitMatch[2] ?? '').trim(),
-      rolePending: hasVerify,
-      hasVerify,
-    };
-  }
-
-  return {
-    roleSummary: cleaned,
-    roleDetail: '',
-    rolePending: hasVerify,
-    hasVerify,
-  };
-}
-
 function readMediaFilesForSlug(slug: string): string[] {
   const dir = path.join(PUBLIC_PROJECTS_DIR, slug);
   if (!fs.existsSync(dir)) return [];
@@ -107,7 +69,6 @@ function loadAllProjectsRaw(): Array<ProjectRecord & { _orderIndex: number }> {
 
     const chapterInfo = resolveChapterForSlug(slug);
     const dateInfo = parseDateRange(fm.date_range);
-    const roleInfo = parseRole(fm.role);
     const status = normalizeStatus(fm.status);
     const techStack = Array.isArray(fm.tech_stack)
       ? fm.tech_stack.map((item) => String(item).trim()).filter(Boolean)
@@ -120,7 +81,6 @@ function loadAllProjectsRaw(): Array<ProjectRecord & { _orderIndex: number }> {
     const bodyParsed = parseProjectMarkdownBody(parsed.content);
     const rawVerifyFields: string[] = [];
     if (dateInfo.hasVerify) rawVerifyFields.push('date_range');
-    if (roleInfo.hasVerify) rawVerifyFields.push('role');
     if (!repoUrl) rawVerifyFields.push('repo_url');
 
     records.push({
@@ -134,9 +94,6 @@ function loadAllProjectsRaw(): Array<ProjectRecord & { _orderIndex: number }> {
       code: chapterInfo.code,
       dateRange: dateInfo.dateRange,
       datePending: dateInfo.datePending,
-      roleSummary: roleInfo.roleSummary,
-      roleDetail: roleInfo.roleDetail,
-      rolePending: roleInfo.rolePending,
       status,
       techStack,
       repoUrl,

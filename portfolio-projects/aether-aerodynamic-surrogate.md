@@ -4,7 +4,6 @@ slug: "aether-aerodynamic-surrogate"
 tagline: "Resolution-invariant Fourier Neural Operator surrogate targeting millisecond 2D airfoil field predictions in place of minutes-to-hours RANS CFD solves."
 domain: "Scientific Computing | Machine Learning"
 date_range: "2026 – Present"
-role: "Team — 6-member Agile team; FNO surrogate and MLOps work credited on CV, individual ownership split not documented"
 status: "Active"
 tech_stack: ["Python", "PyTorch", "CUDA", "Fourier Neural Operators (FNO)", "OpenFOAM", "ONNX", "TensorRT", "FastAPI", "Docker", "MLflow", "CI/CD"]
 repo_url: ""

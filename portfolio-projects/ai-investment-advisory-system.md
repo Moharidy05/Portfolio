@@ -4,7 +4,6 @@ slug: "ai-investment-advisory-system"
 tagline: "Quantitative ML pipeline that fuses walk-forward forecasting, financial NLP sentiment, and geopolitical event studies into Black-Litterman optimization, with PPO/SAC reinforcement-learning rebalancing."
 domain: "Machine Learning | Quantitative Finance"
 date_range: "2026"
-role: "Not specified in sources [VERIFY]"
 status: "Completed"
 tech_stack: ["Python", "XGBoost", "LightGBM", "PyTorch", "LSTM", "Temporal Transformers", "PPO", "SAC", "Black-Litterman", "SHAP"]
 repo_url: ""

@@ -4,7 +4,6 @@ slug: "stormy-pools-construction"
 tagline: "A responsive commercial website for a luxury pool construction company, featuring a project gallery with lightbox, service breakdowns, and blueprint-style layouts."
 domain: "Full-Stack | Frontend Web"
 date_range: "Aug 2023 – Aug 2024 (ALX Africa capstone window) [VERIFY]"
-role: "Team [VERIFY] — ALX Africa capstone contribution; individual ownership not documented"
 status: "Completed"
 tech_stack: ["HTML5", "CSS3", "CSS Grid", "JavaScript", "Responsive Design"]
 repo_url: "https://github.com/Moharidy05/webstack-portfolio"
@@ -47,7 +46,7 @@ Stormy Pools Construction is a commercial website for a luxury pool construction
 
 ## Notes / Verification Needed
 
-- **[VERIFY] Team and ownership:** The CV says Mohamed finished the ALX program "with the Stormy Pools capstone", but does not state whether it was solo or team. The live site is hosted on a different account (`therealhazem.github.io`) while the code link points to `Moharidy05/webstack-portfolio`. Confirm his specific contribution before claiming authorship.
+- **[VERIFY] Team and ownership:** The CV says Mohamed finished the ALX program "with the Stormy Pools capstone", but does not state whether it was solo or team; the source code lives in `Moharidy05/webstack-portfolio`. Confirm his specific contribution before claiming authorship.
 - **[VERIFY] Tech stack ambiguity:** The legacy portfolio tags the work as Architecture / Responsive Design / CSS Grid and never names React; the CV mentions React.js among skills learned across the ALX program, not specifically for this site. Confirm whether the build uses React or plain HTML/CSS/JS.
 - **[VERIFY] Date range:** The legacy page gives no dates; the range above is the ALX Africa tenure from the CV (Aug 2023 – Aug 2024), which is the capstone window rather than confirmed project start/end dates.
 - **[VERIFY] Scope depth:** This is a marketing/capstone website rather than an engineering-heavy system; keep it as a lower-tier entry unless real metrics (Lighthouse scores, traffic, performance) are added.

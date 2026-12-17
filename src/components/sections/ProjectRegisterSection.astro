@@ -1,8 +1,6 @@
 ---
 import SectionHead from '@/components/ui/SectionHead.astro';
-import StatusBadge from '@/components/ui/StatusBadge.astro';
 import InstrumentPlate from '@/components/canvas/InstrumentPlate.astro';
-import SchematicSvg from '@/components/canvas/SchematicSvg.astro';
 import { CHAPTERS, type ProjectRecord } from '@/lib/content';
 
 export interface Props {
@@ -13,42 +11,34 @@ const { projects } = Astro.props;
 const firstSlug = projects[0]?.slug ?? 'gridsentry-ai';
 ---
 
-<section class="section-block" id="register" data-register-root>
+<section class="section-block" id="projects" data-register-root>
   <div class="container">
     <SectionHead
-      kicker="Complete Technical Index"
-      title="Project Register"
-      note={`${String(projects.length).padStart(2, '0')} builds across 04 chapters`}
-      headingId="register-heading"
+      title="Projects"
+      note={`${projects.length} total`}
+      headingId="projects-heading"
     />
 
-    <div class="filter-bar" role="group" aria-label="Filter projects by chapter">
+    <div class="filter-bar" role="group" aria-label="Filter projects by domain">
       <button type="button" class="filter-btn" data-filter-chapter="all" aria-pressed="true">
         <span>All</span>
-        <span class="filter-count">[{String(projects.length).padStart(2, '0')}]</span>
       </button>
 
       {
-        CHAPTERS.map((chapter) => {
-          const count = projects.filter((p) => p.chapterId === chapter.id).length;
-          return (
-            <button
-              type="button"
-              class="filter-btn"
-              data-filter-chapter={chapter.id}
-              aria-pressed="false"
-            >
-              <span>
-                {chapter.id} {chapter.shortTitle}
-              </span>
-              <span class="filter-count">[{String(count).padStart(2, '0')}]</span>
-            </button>
-          );
-        })
+        CHAPTERS.map((chapter) => (
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter-chapter={chapter.id}
+            aria-pressed="false"
+          >
+            <span>{chapter.shortTitle}</span>
+          </button>
+        ))
       }
 
       <span class="label-mono" style="margin-left: auto;" data-register-visible-count>
-        {String(projects.length).padStart(2, '0')} shown
+        {projects.length} shown
       </span>
     </div>
 
@@ -64,34 +54,18 @@ const firstSlug = projects[0]?.slug ?? 'gridsentry-ai';
               data-chapter={project.chapterId}
               data-slug={project.slug}
             >
-              <div class="reg-code-col">
-                <span class="reg-code">{project.code}</span>
-                <SchematicSvg slug={project.slug} variant="glyph" decorative />
-              </div>
-
-              <div class="reg-title-col">
-                <span class="reg-title">{project.title}</span>
-                <div class="reg-meta-line">
-                  <StatusBadge status={project.status} />
-                  <span class="reg-date">&middot; {project.dateRange}</span>
-                </div>
-              </div>
-
+              <span class="reg-title">{project.title}</span>
               <p class="reg-desc">{project.tagline}</p>
-
               <span class="reg-go" aria-hidden="true">
-                Dossier &rarr;
+                &rarr;
               </span>
             </a>
           ))
         }
       </div>
 
-      <aside class="register-dock" aria-label="Live schematic preview">
+      <aside class="register-dock" aria-label="System schematic preview">
         <InstrumentPlate slotId="register" slug={firstSlug} />
-        <p class="dock-hint">
-          Hover or keyboard-focus any register row to inspect its system schematic.
-        </p>
       </aside>
     </div>
   </div>

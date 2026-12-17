@@ -6,13 +6,13 @@ import '@/styles/main.css';
 export interface Props {
   title: string;
   description?: string;
-  activeNav?: 'overview' | 'flagships' | 'register' | 'background' | 'contact';
+  activeNav?: 'work' | 'projects' | 'background' | 'contact';
 }
 
 const {
   title,
-  description = 'Portfolio of Mohamed Hany, Machine Learning Engineer in Cairo. Streaming renewable-grid pipelines, clinical citation-grounded RAG, scientific ML, and systems engineering.',
-  activeNav = 'overview',
+  description = 'Portfolio of Mohamed Hany — streaming renewable-grid systems, clinical retrieval, scientific machine learning, and systems engineering.',
+  activeNav = 'work',
 } = Astro.props;
 ---
 

@@ -31,7 +31,7 @@ export function initRegisterFilter(): void {
     });
 
     if (countEl) {
-      countEl.textContent = `${String(visibleCount).padStart(2, '0')} shown`;
+      countEl.textContent = `${visibleCount} shown`;
     }
 
     // Notify docked Instrument Plate if active row was hidden

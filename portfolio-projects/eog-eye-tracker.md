@@ -4,7 +4,6 @@ slug: "eog-eye-tracker"
 tagline: "An assistive HCI interface that classifies five electrooculography eye-movement classes — up, down, left, right, and blink — to translate gaze into digital commands."
 domain: "Human–Computer Interaction | Signal Processing | Machine Learning"
 date_range: "Unknown [VERIFY]"
-role: "Solo [VERIFY] — role not explicitly stated in sources"
 status: "Completed"
 tech_stack: ["Python", "PyQt5", "NumPy", "scikit-learn", "SVM", "pandas"]
 repo_url: "https://github.com/Moharidy05/EOG-Signal_Processing"

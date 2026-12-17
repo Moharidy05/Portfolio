@@ -4,7 +4,6 @@ slug: "cv-multi-stage-recognition"
 tagline: "An end-to-end computer vision pipeline that classifies, segments, detects, and recognizes birds and pets across 17,264 images through one reproducible data backbone and CLI."
 domain: "Computer Vision | Deep Learning"
 date_range: "Unknown [VERIFY]"
-role: "Team — Mohamed Hany authored the Stage 0 data backbone, leakage-free fixed splits, unified CLI, and test/exam scripts; model ownership is split across the team"
 status: "Completed"
 tech_stack: ["Python", "PyTorch", "torchvision", "EfficientNet", "ResNet", "U-Net", "Faster R-CNN", "MobileNetV3", "OpenCV", "NumPy", "pandas", "scikit-learn", "Pillow", "Matplotlib"]
 repo_url: "https://github.com/Moharidy05/CV_Proj"

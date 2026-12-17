@@ -11,8 +11,8 @@ const registerProjects = getProjectsByChapterOrder();
 const flagships = getFlagshipProjects();
 ---
 
-<BaseLayout title="Mohamed Hany | Machine Learning Engineer" activeNav="overview">
-  <HeroSection totalProjects={registerProjects.length} flagships={flagships} />
+<BaseLayout title="Mohamed Hany" activeNav="work">
+  <HeroSection flagships={flagships} />
   <FlagshipSection flagships={flagships} />
   <ProjectRegisterSection projects={registerProjects} />
   <ProfileSection />

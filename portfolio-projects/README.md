@@ -9,18 +9,18 @@ Portfolio-ready project write-ups for **Mohamed Hany** (Machine Learning Enginee
 
 ## Summary Table
 
-| Project | Domain | Core Stack | Role | Source (Portfolio/CV/Both) | Link |
-|---|---|---|---|---|---|
-| [GridSentry AI](gridsentry-ai.md) | ML, Data Engineering, Renewable Energy | Python, Kafka, TimescaleDB, Parquet, PyTorch, Prophet, LSTM, SHAP, LangChain, ChromaDB, FastAPI, Streamlit | Team `[VERIFY]` — 4-pillar architecture credited; ownership split not documented | Both | [Repo](https://github.com/Michael-Samy0/DEPI-Graduation-Project) |
-| [Diabetes Food Safety Navigator](diabetes-food-safety-navigator.md) | Generative AI, Clinical RAG, Full-Stack | Python, FastAPI, Supabase, PostgreSQL, pgvector, Gemini API, React, Streamlit, pytest | Solo `[VERIFY]` — full-stack RAG, API, guardrails, evaluation, UIs | Both | [Repo](https://github.com/Moharidy05/Instant-ODC) |
-| [AETHER — AI-Accelerated Aerodynamic Simulation](aether-aerodynamic-surrogate.md) | Scientific Computing, Machine Learning | Python, PyTorch, CUDA, FNO, OpenFOAM, ONNX, TensorRT, FastAPI, Docker, MLflow | Team — 6-member Agile team; FNO and MLOps work credited | CV | `ADD LINK` |
-| [AI-Driven Investment Advisory System](ai-investment-advisory-system.md) | Machine Learning, Quantitative Finance | Python, XGBoost, LightGBM, PyTorch, LSTM, Temporal Transformers, PPO/SAC, Black-Litterman, SHAP | Not specified `[VERIFY]` | CV | `ADD LINK` |
-| [Multi-Stage Animal Recognition Pipeline](cv-multi-stage-recognition.md) | Computer Vision, Deep Learning | Python, PyTorch, torchvision, EfficientNet, ResNet, U-Net, Faster R-CNN, MobileNetV3, OpenCV | Team — data backbone, fixed splits, unified CLI, test scripts | Portfolio | [Repo](https://github.com/Moharidy05/CV_Proj) |
-| [Aerial Scene Classification Benchmark](aerial-scene-classification.md) | Machine Learning, Computer Vision | Python, PyTorch, torchvision, scikit-learn, NumPy, pandas, Matplotlib, Seaborn | Team — pipeline documentation and integration; 5-model ensemble | Portfolio | [Repo](https://github.com/Moharidy05/Neural-Networks-Proj) |
-| [FOS Operating System](fos-operating-system.md) | Systems Programming, Operating Systems | C, Assembly, Perl, GNU Make, Bochs, GDB | Team `[VERIFY]` — multiple contributors vs. "solo course project" | Portfolio | [Repo](https://github.com/Moharidy05/FOS) |
-| [EOG Eye Tracker](eog-eye-tracker.md) | HCI, Signal Processing, Machine Learning | Python, PyQt5, NumPy, scikit-learn, SVM, pandas | Solo `[VERIFY]` | Portfolio | [Repo](https://github.com/Moharidy05/EOG-Signal_Processing) |
-| [Signal Processing Framework](signal-processing-framework.md) | Signal Processing, Desktop Tooling | Python, NumPy, Matplotlib, Tkinter | Solo `[VERIFY]` | Portfolio | [Repo](https://github.com/Moharidy05/Digital-Signal-Processing) |
-| [Stormy Pools Construction](stormy-pools-construction.md) | Full-Stack, Frontend Web | HTML5, CSS3, CSS Grid, JavaScript, Responsive Design | Team `[VERIFY]` — ALX Africa capstone | Both | [Repo](https://github.com/Moharidy05/webstack-portfolio) |
+| Project | Domain | Core Stack | Source (Portfolio/CV/Both) | Link |
+|---|---|---|---|---|
+| [GridSentry AI](gridsentry-ai.md) | ML, Data Engineering, Renewable Energy | Python, Kafka, TimescaleDB, Parquet, PyTorch, Prophet, LSTM, SHAP, LangChain, ChromaDB, FastAPI, Streamlit | Both | [Repo](https://github.com/Michael-Samy0/DEPI-Graduation-Project) |
+| [Diabetes Food Safety Navigator](diabetes-food-safety-navigator.md) | Generative AI, Clinical RAG, Full-Stack | Python, FastAPI, Supabase, PostgreSQL, pgvector, Gemini API, React, Streamlit, pytest | Both | [Repo](https://github.com/Moharidy05/Instant-ODC) |
+| [AETHER — AI-Accelerated Aerodynamic Simulation](aether-aerodynamic-surrogate.md) | Scientific Computing, Machine Learning | Python, PyTorch, CUDA, FNO, OpenFOAM, ONNX, TensorRT, FastAPI, Docker, MLflow | CV | `ADD LINK` |
+| [AI-Driven Investment Advisory System](ai-investment-advisory-system.md) | Machine Learning, Quantitative Finance | Python, XGBoost, LightGBM, PyTorch, LSTM, Temporal Transformers, PPO/SAC, Black-Litterman, SHAP | CV | `ADD LINK` |
+| [Multi-Stage Animal Recognition Pipeline](cv-multi-stage-recognition.md) | Computer Vision, Deep Learning | Python, PyTorch, torchvision, EfficientNet, ResNet, U-Net, Faster R-CNN, MobileNetV3, OpenCV | Portfolio | [Repo](https://github.com/Moharidy05/CV_Proj) |
+| [Aerial Scene Classification Benchmark](aerial-scene-classification.md) | Machine Learning, Computer Vision | Python, PyTorch, torchvision, scikit-learn, NumPy, pandas, Matplotlib, Seaborn | Portfolio | [Repo](https://github.com/Moharidy05/Neural-Networks-Proj) |
+| [FOS Operating System](fos-operating-system.md) | Systems Programming, Operating Systems | C, Assembly, Perl, GNU Make, Bochs, GDB | Portfolio | [Repo](https://github.com/Moharidy05/FOS) |
+| [EOG Eye Tracker](eog-eye-tracker.md) | HCI, Signal Processing, Machine Learning | Python, PyQt5, NumPy, scikit-learn, SVM, pandas | Portfolio | [Repo](https://github.com/Moharidy05/EOG-Signal_Processing) |
+| [Signal Processing Framework](signal-processing-framework.md) | Signal Processing, Desktop Tooling | Python, NumPy, Matplotlib, Tkinter | Portfolio | [Repo](https://github.com/Moharidy05/Digital-Signal-Processing) |
+| [Stormy Pools Construction](stormy-pools-construction.md) | Full-Stack, Frontend Web | HTML5, CSS3, CSS Grid, JavaScript, Responsive Design | Both | [Repo](https://github.com/Moharidy05/webstack-portfolio) |
 
 ## Cross-Source Matches
 

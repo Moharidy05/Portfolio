@@ -1,14 +1,13 @@
 ---
 import Button from '@/components/ui/Button.astro';
 import InstrumentPlate, { type PlateTab } from '@/components/canvas/InstrumentPlate.astro';
-import { AUTHOR_PROFILE, CHAPTERS, type ProjectRecord } from '@/lib/content';
+import { AUTHOR_PROFILE, type ProjectRecord } from '@/lib/content';
 
 export interface Props {
-  totalProjects: number;
   flagships: readonly ProjectRecord[];
 }
 
-const { totalProjects, flagships } = Astro.props;
+const { flagships } = Astro.props;
 
 const heroTabs: PlateTab[] = flagships.map((p) => ({
   slug: p.slug,
@@ -19,45 +18,24 @@ const heroTabs: PlateTab[] = flagships.map((p) => ({
 const initialSlug = flagships[0]?.slug ?? 'gridsentry-ai';
 ---
 
-<section class="hero-panel" id="overview">
+<section class="hero-panel" id="top">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="label-mono hero-kicker">
-        {AUTHOR_PROFILE.title} &middot; {AUTHOR_PROFILE.location}
-      </p>
+      <p class="label-mono hero-kicker">{AUTHOR_PROFILE.location}</p>
 
       <h1 class="hero-title">
         Models that read <em>physical systems</em>, not just datasets.
       </h1>
 
       <p class="hero-lede">
-        I build streaming forecasting and anomaly-detection pipelines for hybrid renewable grids,
-        citation-grounded clinical retrieval systems, neural-operator aerodynamic surrogates, and
-        low-level systems tooling &mdash; documented with exact architectures, data targets, and
-        explicit limits.
+        Streaming forecasting and anomaly detection for hybrid renewable grids, citation-grounded
+        clinical retrieval, neural-operator aerodynamic surrogates, and low-level systems tooling.
       </p>
 
       <div class="hero-actions">
-        <Button href="#register" variant="inverted-solid">Explore project register</Button>
-        <Button href="#flagships" variant="inverted">Flagship dossiers</Button>
+        <Button href="#projects" variant="inverted-solid">Browse projects</Button>
+        <Button href="#work" variant="inverted">Selected work</Button>
       </div>
-
-      <dl class="hero-metrics" aria-label="Archive summary">
-        <div class="hero-metric-item">
-          <dt class="hero-metric-label">Verified Builds</dt>
-          <dd class="hero-metric-num">{String(totalProjects).padStart(2, '0')}</dd>
-        </div>
-        <div class="hero-metric-item">
-          <dt class="hero-metric-label">Flagship Dossiers</dt>
-          <dd class="hero-metric-num hero-metric-num--accent">
-            {String(flagships.length).padStart(2, '0')}
-          </dd>
-        </div>
-        <div class="hero-metric-item">
-          <dt class="hero-metric-label">Chapters</dt>
-          <dd class="hero-metric-num">{String(CHAPTERS.length).padStart(2, '0')}</dd>
-        </div>
-      </dl>
     </div>
 
     <div class="hero-plate-col">

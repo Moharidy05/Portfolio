@@ -2,7 +2,6 @@
 import BaseLayout from '@/components/layout/BaseLayout.astro';
 import MarginRail from '@/components/layout/MarginRail.astro';
 import Button from '@/components/ui/Button.astro';
-import StatusBadge from '@/components/ui/StatusBadge.astro';
 import Tag from '@/components/ui/Tag.astro';
 import PlaceholderNotice from '@/components/ui/PlaceholderNotice.astro';
 import InstrumentPlate from '@/components/canvas/InstrumentPlate.astro';
@@ -41,53 +40,27 @@ const railSections: ProjectSectionAnchor[] = [
 <BaseLayout
   title={`${project.title} — Mohamed Hany`}
   description={project.tagline}
-  activeNav="register"
+  activeNav="projects"
 >
-  <header class="dossier-header">
+  <header class="project-header">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Index</a>
+        <a href="/">Home</a>
         <span aria-hidden="true">/</span>
-        <a href="/#register">Register</a>
+        <a href="/#projects">Projects</a>
         <span aria-hidden="true">/</span>
-        <span>
-          {project.code} {project.chapterTitle}
-        </span>
+        <span>{project.chapterTitle}</span>
       </nav>
 
-      <h1 class="dossier-title">{project.title}</h1>
-      <p class="dossier-tagline">{project.tagline}</p>
+      <h1 class="project-title">{project.title}</h1>
+      <p class="project-tagline">{project.tagline}</p>
 
-      <div class="dossier-meta-grid">
-        <div class="dossier-meta-cell">
-          <span class="label-mono">Status</span>
-          <div class="dossier-meta-val">
-            <StatusBadge status={project.status} />
-          </div>
-        </div>
-
-        <div class="dossier-meta-cell">
-          <span class="label-mono">Domain</span>
-          <div class="dossier-meta-val">{project.domains.join(' · ')}</div>
-        </div>
-
-        <div class="dossier-meta-cell">
-          <span class="label-mono">Timeline</span>
-          <div class:list={['dossier-meta-val', { 'dossier-meta-val--pending': project.datePending }]}>
-            {project.dateRange}
-          </div>
-        </div>
-
-        <div class="dossier-meta-cell">
-          <span class="label-mono">Role</span>
-          <div class:list={['dossier-meta-val', { 'dossier-meta-val--pending': project.rolePending }]}>
-            {project.roleSummary}
-            {project.roleDetail ? ` — ${project.roleDetail}` : ''}
-          </div>
-        </div>
+      <div class="project-meta-strip">
+        <span class="label-mono">{project.domains.join(' · ')}</span>
+        {!project.datePending && <span class="label-mono">{project.dateRange}</span>}
       </div>
 
-      <div class="dossier-actions">
+      <div class="project-actions">
         {
           project.repoUrl && (
             <Button href={project.repoUrl} variant="solid" external>
@@ -96,27 +69,27 @@ const railSections: ProjectSectionAnchor[] = [
           )
         }
 
-        <Button href="/#register" variant="outline">
-          &larr; Back to register
+        <Button href="/#projects" variant="outline">
+          &larr; All projects
         </Button>
       </div>
     </div>
   </header>
 
-  <section class="dossier-body-shell">
-    <div class="container dossier-layout">
+  <section class="project-body-shell">
+    <div class="container project-layout">
       <MarginRail sections={railSections} />
 
-      <div class="dossier-main">
+      <div class="project-main">
         <InstrumentPlate slotId="detail" slug={project.slug} />
 
-        <blockquote class="dossier-quote">{project.summaryQuote}</blockquote>
+        <blockquote class="project-quote">{project.summaryQuote}</blockquote>
 
         <article class="prose" set:html={project.bodyHtml} />
 
         <section aria-labelledby="stack-tags-heading">
           <h3 id="stack-tags-heading" class="label-mono" style="margin-bottom: 12px;">
-            Indexed Technology Stack
+            Stack
           </h3>
           <ul class="tag-list">
             {
@@ -129,7 +102,7 @@ const railSections: ProjectSectionAnchor[] = [
           </ul>
         </section>
 
-        <section id="media-and-links" aria-labelledby="media-heading">
+        <section id="media-and-links" aria-labelledby="media-and-links-title">
           <div class="prose">
             <h2 id="media-and-links-title">Media &amp; Repository</h2>
           </div>
@@ -140,55 +113,51 @@ const railSections: ProjectSectionAnchor[] = [
                 {project.mediaFiles.map((src, idx) => (
                   <figure class="media-frame">
                     <img src={src} alt={`${project.title} screenshot ${idx + 1}`} loading="lazy" />
-                    <figcaption>Artifact {String(idx + 1).padStart(2, '0')} &mdash; {src}</figcaption>
+                    <figcaption>Figure {idx + 1} &mdash; {src}</figcaption>
                   </figure>
                 ))}
               </div>
             ) : (
               <div style="margin-top: 20px;">
                 <PlaceholderNotice
-                  label="Media assets pending"
-                  detail={`No exported screenshots or diagrams are currently staged in public/projects/${project.slug}/. ${
-                    project.mediaNotes ? `Local reference notes: ${project.mediaNotes}` : ''
-                  }`}
+                  label="Screenshots"
+                  detail={`No exported screenshots are staged yet in public/projects/${project.slug}/.`}
                 />
               </div>
             )
           }
 
-          <div class="table-wrap" style="margin-top: 20px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Surface</th>
-                  <th>Status</th>
-                  <th>Target</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="mono-data">GitHub Repository</td>
-                  <td class="mono-data">{project.repoUrl ? 'Public' : 'Unlinked'}</td>
-                  <td>
-                    {project.repoUrl ? (
-                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-                        {project.repoUrl}
-                      </a>
-                    ) : (
-                      <span class="label-mono">No public repository URL indexed</span>
-                    )}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          {
+            project.repoUrl && (
+              <div class="table-wrap" style="margin-top: 20px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Repository</th>
+                      <th>Link</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono-data">GitHub</td>
+                      <td>
+                        <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                          {project.repoUrl}
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            )
+          }
         </section>
 
-        <nav class="dossier-pagination" aria-label="Adjacent project dossiers">
+        <nav class="project-pagination" aria-label="Adjacent projects">
           {
             prevProject ? (
               <a href={`/projects/${prevProject.slug}`} class="page-card">
-                <span class="label-mono">&larr; Previous ({prevProject.code})</span>
+                <span class="label-mono">&larr; Previous</span>
                 <span class="page-card-title">{prevProject.title}</span>
               </a>
             ) : (
@@ -199,7 +168,7 @@ const railSections: ProjectSectionAnchor[] = [
           {
             nextProject && (
               <a href={`/projects/${nextProject.slug}`} class="page-card page-card--next">
-                <span class="label-mono">Next ({nextProject.code}) &rarr;</span>
+                <span class="label-mono">Next &rarr;</span>
                 <span class="page-card-title">{nextProject.title}</span>
               </a>
             )
